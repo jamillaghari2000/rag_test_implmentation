@@ -10,7 +10,7 @@ settings = get_settings()
 app = FastAPI(
     title=settings.api_title,
     version=settings.api_version,
-    description="Backend API for AI Chatbot with reasoning workflows"
+    description="Simple RAG Query API"
 )
 
 # Configure CORS
@@ -30,7 +30,7 @@ app.include_router(chat.router, prefix=settings.api_prefix)
 async def root():
     """Root endpoint."""
     return {
-        "message": "Chatbot Backend API",
+        "message": "RAG Query API",
         "version": settings.api_version,
         "docs": "/docs"
     }

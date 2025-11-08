@@ -13,14 +13,14 @@ import os
 project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, project_root)
 
-from app.services.vertor_store import VectorStore
+from app.services.rag_service import RAGService
 
 def main():
-    """Add sample data and query the vector store."""
+    """Add sample data and query the RAG system."""
     
-    # Initialize vector store
-    print("Initializing vector store...")
-    vector_store = VectorStore()
+    # Initialize RAG service
+    print("Initializing RAG service...")
+    rag_service = RAGService()
     
     # Sample documents about various topics
     sample_documents = [
@@ -36,65 +36,34 @@ def main():
         "OpenAI provides powerful language models like GPT-4 that can understand and generate human-like text for various applications."
     ]
     
-    # Metadata for each document
-    metadata = [
-        {"topic": "programming", "source": "general_knowledge"},
-        {"topic": "web_framework", "source": "general_knowledge"},
-        {"topic": "database", "source": "general_knowledge"},
-        {"topic": "ai", "source": "general_knowledge"},
-        {"topic": "nlp", "source": "general_knowledge"},
-        {"topic": "framework", "source": "general_knowledge"},
-        {"topic": "vector_search", "source": "general_knowledge"},
-        {"topic": "embeddings", "source": "general_knowledge"},
-        {"topic": "rag", "source": "general_knowledge"},
-        {"topic": "llm", "source": "general_knowledge"}
-    ]
-    
     # Add documents to vector store
     print(f"\nAdding {len(sample_documents)} documents to vector store...")
-    vector_store.add_documents(sample_documents, metadata)
+    rag_service.add_documents(sample_documents)
     print(f"✓ Successfully added {len(sample_documents)} documents!")
     
-    # Save vector store to disk
-    save_path = "data/vector_store"
-    print(f"\nSaving vector store to '{save_path}'...")
-    os.makedirs(save_path, exist_ok=True)
-    vector_store.save(save_path)
-    print("✓ Vector store saved successfully!")
+    # Test queries
+    test_queries = [
+        "What is Python?",
+        "How does RAG work?",
+        "What is FAISS used for?",
+        "Tell me about machine learning",
+        "What are embeddings?"
+    ]
     
-    # # Test queries
-    # test_queries = [
-    #     "What is Python?",
-    #     "How does RAG work?",
-    #     "What is FAISS used for?",
-    #     "Tell me about machine learning",
-    #     "What are embeddings?"
-    # ]
+    print("\n" + "="*80)
+    print("QUERYING RAG SYSTEM")
+    print("="*80)
     
-    # print("\n" + "="*80)
-    # print("QUERYING VECTOR STORE")
-    # print("="*80)
-    
-    # for query in test_queries:
-    #     print(f"\n🔍 Query: {query}")
-    #     print("-" * 80)
+    for query in test_queries:
+        print(f"\n🔍 Query: {query}")
+        print("-" * 80)
         
-    #     results = vector_store.search(query, k=3)
-        
-    #     if results:
-    #         for i, result in enumerate(results, 1):
-    #             doc = result["document"]
-    #             score = result["score"]
-    #             print(f"\n  Result {i} (Distance: {score:.4f}):")
-    #             print(f"  Text: {doc['text'][:100]}...")
-    #             print(f"  Metadata: {doc.get('metadata', {})}")
-    #     else:
-    #         print("  No results found.")
+        answer = rag_service.query(query)
+        print(f"\n💬 Answer:\n{answer}")
     
-    # print("\n" + "="*80)
-    # print("✓ Querying completed successfully!")
-    # print("="*80)
+    print("\n" + "="*80)
+    print("✓ Querying completed successfully!")
+    print("="*80)
 
 if __name__ == "__main__":
     main()
-
